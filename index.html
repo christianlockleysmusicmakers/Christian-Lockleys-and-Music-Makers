@@ -12,7 +12,7 @@
 <meta property="og:description" content="Pop e rock dos anos 80, 90 e 2000. Hits pra cantar junto, dançar e fazer a festa com a banda.">
 <link rel="canonical" href="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/">
 <meta property="og:url" content="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/">
-<meta property="og:image" content="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/thumb.jpg?v=mx3o98ji">
+<meta property="og:image" content="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/thumb.jpg?v=mx3ph9c1">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121212">
@@ -33,20 +33,28 @@ img{display:block;max-width:100%}
 .lbl{font:700 .95rem/1 var(--d);letter-spacing:.06em;color:var(--y);margin:0 0 .8rem}
 h2{font:900 clamp(2.2rem,6vw,3.6rem)/1 var(--d);text-transform:uppercase;margin:0 0 1rem;text-wrap:balance}
 /* capa */
-.hero{position:relative;min-height:min(100svh,920px);display:grid;align-items:end;isolation:isolate;overflow:hidden;background:#0b0b0b}
-.hero .foto{position:absolute;inset:0;z-index:-3;background:62% 30%/cover no-repeat;filter:saturate(1.1) contrast(1.05)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(18,18,18,.15) 0%,rgba(18,18,18,.35) 45%,#121212 92%),linear-gradient(90deg,rgba(18,18,18,.85) 0%,rgba(18,18,18,.2) 60%,transparent)}
-.beams{position:absolute;inset:-30% -10% 0;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.55}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 75% 40%,#3a0a22 0%,transparent 60%),#121212}
+.beams{position:absolute;inset:-30% -10% 0;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.45}
 .beams i{position:absolute;top:0;width:38%;height:140%;transform-origin:50% 0;filter:blur(18px);background:linear-gradient(180deg,var(--c) 0%,transparent 75%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
 .beams i:nth-child(1){--c:rgba(200,15,94,.75);left:2%;animation:sweep 9s ease-in-out infinite alternate}
 .beams i:nth-child(2){--c:rgba(255,225,0,.5);left:40%;animation:sweep 11s ease-in-out -4s infinite alternate-reverse}
 .beams i:nth-child(3){--c:rgba(255,45,138,.6);right:-4%;animation:sweep 10s ease-in-out -2s infinite alternate}
 @keyframes sweep{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
-.hero-in{padding:clamp(90px,14vh,160px) 0 clamp(36px,7vh,72px)}
-.logo{width:min(520px,88vw);height:auto;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6));transform:rotate(-3deg);animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
-@keyframes pop{from{opacity:0;transform:rotate(-3deg) scale(.8)}}
-.hero h1{font:italic 900 clamp(3.4rem,11vw,7.4rem)/.88 var(--d);text-transform:uppercase;margin:clamp(14px,3vh,28px) 0 0;color:var(--y);text-shadow:0 4px 0 var(--m),0 10px 30px rgba(0,0,0,.6);text-wrap:balance;max-width:11ch}
-.hero p{font-size:clamp(1.05rem,2.2vw,1.3rem);max-width:34ch;margin:1.1rem 0 1.6rem;color:#f3ead8;text-shadow:0 2px 12px #000}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,64px);align-items:center;padding:clamp(40px,6vw,88px) 0 clamp(44px,6vw,88px)}
+.foto{order:2;margin:0;border-radius:18px;overflow:hidden;aspect-ratio:3/2;background:#000;box-shadow:0 0 0 2px var(--m),0 28px 70px rgba(200,15,94,.3)}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.head{display:flex;align-items:center;gap:clamp(14px,2vw,26px)}
+.logo{flex:none;width:clamp(140px,14vw,200px);height:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));transform:rotate(-4deg);animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{opacity:0;transform:rotate(-4deg) scale(.8)}}
+.hero h1{font:italic 900 clamp(2.5rem,4.6vw,4.6rem)/.9 var(--d);text-transform:uppercase;margin:0;color:var(--y);text-shadow:0 4px 0 var(--m),0 10px 30px rgba(0,0,0,.5);text-wrap:balance}
+.hero p{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:36ch;margin:1.3rem 0 1.6rem;color:#f3ead8}
+@media(max-width:820px){
+.hero-in{grid-template-columns:minmax(0,1fr);padding-top:0;gap:22px}
+.foto{order:0;width:100vw;margin-left:calc(50% - 50vw);border-radius:0;box-shadow:none;position:relative}
+.foto::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(180deg,transparent,#121212)}
+.logo{width:clamp(120px,38vw,190px)}
+.hero h1{font-size:clamp(2.3rem,11vw,3.6rem)}
+.hero p{margin-top:1rem}}
 /* vídeo */
 .live{padding:clamp(40px,7vw,88px) 0;border-top:1px solid var(--line)}
 .live-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -88,30 +96,43 @@ h2{font:900 clamp(2.2rem,6vw,3.6rem)/1 var(--d);text-transform:uppercase;margin:
 footer{padding:28px 0;color:var(--mute);font-size:.95rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
 @media(max-width:820px){.live-grid,.show-grid{grid-template-columns:minmax(0,1fr)}.show figure{aspect-ratio:4/3;max-height:420px}}
-@media(max-width:600px){.hero{min-height:100svh}.hero .foto{background-position:68% 20%}.crew{grid-template-columns:minmax(0,1fr)}.btn{width:100%;justify-content:center}.cta .ghost{width:100%;justify-content:center}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}.hero .foto{background-image:url("img/capa.jpg")}</style>
+@media(max-width:600px){.crew{grid-template-columns:minmax(0,1fr)}.btn{width:100%;justify-content:center}.cta .ghost{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}.live-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,4vw,56px);align-items:end;margin-bottom:clamp(20px,3vw,36px)}
+.live-head h2{margin:0}
+.live-head p{color:var(--mute);margin:0;max-width:46ch;font-size:1.08rem}
+.reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,18px);padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--m) transparent}
+.reels:focus-visible{outline:3px solid var(--m2);outline-offset:4px;border-radius:12px}
+.reel{flex:0 0 clamp(230px,24vw,290px);margin:0;scroll-snap-align:center;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 2px var(--m),0 18px 40px rgba(200,15,94,.22)}
+.reel video,.reel img{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.reel.solo{aspect-ratio:16/10;flex:none;width:100%;max-width:720px}
+.nav{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--y);background:transparent;color:var(--y);display:grid;place-items:center;cursor:pointer}
+.nav button:hover{background:var(--y);color:#121212}
+.nav svg{width:22px;height:22px}
+@media(max-width:820px){.live-head{grid-template-columns:minmax(0,1fr)}.reels{margin-inline:calc(50% - 50vw);padding-inline:max(5vw,18px)}.reel{flex-basis:72vw;max-width:320px}.nav{display:none}}
+</style>
 </head>
 <body>
 <header class="hero" id="inicio">
-  <div class="foto" role="img" aria-label="Foto da banda Chris Lockley and The Music Makers"></div>
   <div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap hero-in">
-    <img class="logo" src="img/logo.png" alt="Chris Lockley and The Music Makers" width="900" height="581">
-    <h1>A casa canta junto</h1>
-    <p>Pop e rock dos anos 80, 90 e 2000. Hits pra cantar junto, dançar e fazer a festa com a banda.</p>
-    <a class="btn" href="#ao-vivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg><span>Ver a banda ao vivo</span></a>
+    <figure class="foto"><img src="img/capa.jpg" alt="Os quatro músicos da banda Chris Lockley and The Music Makers" width="1600" height="1066"></figure>
+    <div>
+      <div class="head"><img class="logo" src="img/logo.png" alt="Chris Lockley and The Music Makers" width="900" height="581"><h1>A casa canta junto</h1></div>
+      <p>Pop e rock dos anos 80, 90 e 2000. Hits pra cantar junto, dançar e fazer a festa com a banda.</p>
+      <a class="btn" href="#ao-vivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg><span>Ver a banda ao vivo</span></a>
+    </div>
   </div>
 </header>
 <main>
 <section class="live" id="ao-vivo">
-  <div class="wrap live-grid">
-    <div class="player"><a class="reelcard" href="https://www.instagram.com/christianlockley/reel/DasiV-XuPzg/" target="_blank" rel="noopener"><img src="img/video.jpg" alt="Chris Lockley and The Music Makers"><span class="play"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg></span></span><em>Ver o vídeo no Instagram</em></a></div>
-    <div>
-      <p class="lbl">Ao vivo</p>
-      <h2>O refrão é de todo mundo</h2>
-      <p>Um pouco do clima que a gente leva para bares, pubs e casas de show.</p>
-      <a class="alt" href="https://www.instagram.com/christianlockley/reel/DasiV-XuPzg/" target="_blank" rel="noopener">Abrir o vídeo no Instagram ↗</a>
+  <div class="wrap">
+    <div class="live-head">
+      <div><p class="lbl">Ao vivo</p><h2>Da pista pro palco</h2></div>
+      <p>Vídeos gravados pela galera que tava lá. Dá o play pra sentir o clima do show no meio de quem tava cantando, dançando e pulando com a gente</p>
     </div>
+    <div class="reels" id="reels" tabindex="0" aria-label="Vídeos do show"><figure class="reel"><video controls playsinline preload="metadata" poster="videos/vmx3pcr04m5j.jpg" src="videos/vmx3pcr04m5j.mp4"></video></figure><figure class="reel"><video controls playsinline preload="metadata" poster="videos/vmx3pcqrmxad.jpg" src="videos/vmx3pcqrmxad.mp4"></video></figure><figure class="reel"><video controls playsinline preload="none" poster="videos/vmx3pcr3gza6.jpg" src="videos/vmx3pcr3gza6.mp4"></video></figure><figure class="reel"><video controls playsinline preload="none" poster="videos/vmx3pcr6hrw1.jpg" src="videos/vmx3pcr6hrw1.mp4"></video></figure><figure class="reel"><video controls playsinline preload="none" poster="videos/vmx3pcqv3i96.jpg" src="videos/vmx3pcqv3i96.mp4"></video></figure></div>
+    <div class="nav"><button type="button" class="prev" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="next" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
 </section>
 <section class="rep">
@@ -144,5 +165,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 </section>
 </main>
 <footer><div class="wrap"><span>Chris Lockley and The Music Makers</span><span>Pop e rock ao vivo · 80 · 90 · 2000</span></div></footer>
+<script>{const r=document.getElementById('reels'),vs=[...r.querySelectorAll('video')];
+vs.forEach(v=>v.addEventListener('play',()=>{vs.forEach(o=>{if(o!==v)o.pause()});v.closest('figure').scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}));
+const step=d=>{const c=r.querySelector('.reel');r.scrollBy({left:d*(c.offsetWidth+16),behavior:'smooth'})};
+document.querySelector('.live .prev')?.addEventListener('click',()=>step(-1));document.querySelector('.live .next')?.addEventListener('click',()=>step(1));
+r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});}</script>
 </body>
 </html>
