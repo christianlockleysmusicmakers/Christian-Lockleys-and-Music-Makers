@@ -12,7 +12,7 @@
 <meta property="og:description" content="Pop e rock dos anos 80, 90 e 2000. Hits pra cantar junto, dançar e fazer a festa com a banda.">
 <link rel="canonical" href="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/">
 <meta property="og:url" content="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/">
-<meta property="og:image" content="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/thumb.jpg?v=mx3qhnho">
+<meta property="og:image" content="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/thumb.jpg?v=mx58l1y4">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121212">
@@ -112,6 +112,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 .nav button:hover{background:var(--y);color:#121212}
 .nav svg{width:22px;height:22px}
 @media(max-width:820px){.live-head{grid-template-columns:minmax(0,1fr)}.reels{margin-inline:calc(50% - 50vw);padding-inline:max(5vw,18px)}.reel{flex-basis:72vw;max-width:320px}.nav{display:none}}
+.reel{position:relative}
+.somon{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--y);color:#121212;font:800 1rem/1 var(--d);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.somon[hidden]{display:none}
+.somon svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -167,10 +171,56 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 </section>
 </main>
 <footer><div class="wrap"><span>Chris Lockley and The Music Makers</span><span>Pop e rock ao vivo · 80 · 90 · 2000</span></div></footer>
-<script>{const r=document.getElementById('reels'),vs=[...r.querySelectorAll('video')];
-vs.forEach(v=>v.addEventListener('play',()=>{vs.forEach(o=>{if(o!==v)o.pause()});v.closest('figure').scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}));
-const step=d=>{const c=r.querySelector('.reel');r.scrollBy({left:d*(c.offsetWidth+16),behavior:'smooth'})};
-document.querySelector('.live .prev')?.addEventListener('click',()=>step(-1));document.querySelector('.live .next')?.addEventListener('click',()=>step(1));
-r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});}</script>
+<script>{
+const r = document.getElementById('reels');
+if (r) {
+  const vs = [...r.querySelectorAll('video')];
+  let armado = false, som = true, tmr;
+  const pill = document.createElement('button');
+  pill.type = 'button'; pill.className = 'somon'; pill.hidden = true;
+  pill.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Ativar som</span>';
+  const visivel = v => { const a = r.getBoundingClientRect(), b = v.parentElement.getBoundingClientRect(); return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) / b.width; };
+  const centro = () => { const a = r.getBoundingClientRect(), m = a.left + a.width / 2; let best = vs[0], d = 1e9; for (const v of vs) { const b = v.parentElement.getBoundingClientRect(), x = Math.abs(b.left + b.width / 2 - m); if (x < d) { d = x; best = v; } } return best; };
+  const mostrarPill = v => { v.parentElement.appendChild(pill); pill.hidden = false; };
+  function tocar(v) {
+    for (const o of vs) if (o !== v && !o.paused) o.pause();
+    v.muted = !som;
+    const p = v.play();
+    if (p) p.catch(() => { som = false; v.muted = true; v.play().then(() => mostrarPill(v)).catch(() => {}); });
+    if (v.muted) mostrarPill(v);
+  }
+  pill.addEventListener('click', e => { e.stopPropagation(); som = true; for (const v of vs) v.muted = false; pill.hidden = true; const v = centro(); if (v.paused) tocar(v); });
+  vs.forEach((v, i) => {
+    v.addEventListener('play', () => { armado = true; for (const o of vs) if (o !== v) o.pause(); });
+    v.addEventListener('volumechange', () => { if (!v.muted) { som = true; pill.hidden = true; } });
+    v.addEventListener('ended', () => { const n = vs[i + 1]; if (n) { n.parentElement.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center'}); tocar(n); } });
+  });
+  /* ao parar de arrastar para o lado, toca o vídeo do centro */
+  const parou = () => {
+    if (!armado) return;
+    if (vs.some(v => !v.paused && visivel(v) > .6)) return;
+    tocar(centro());
+  };
+  r.addEventListener('scroll', () => { clearTimeout(tmr); tmr = setTimeout(parou, 200); }, {passive: true});
+  r.addEventListener('pointerdown', () => { armado = true; }, {passive: true});
+  r.addEventListener('touchstart', () => { armado = true; }, {passive: true});
+  const step = d => { armado = true; const c = r.querySelector('.reel'); r.scrollBy({left: d * (c.offsetWidth + 16), behavior: 'smooth'}); };
+  const pv = document.querySelector('.live .prev'), nx = document.querySelector('.live .next');
+  if (pv) pv.addEventListener('click', () => step(-1));
+  if (nx) nx.addEventListener('click', () => step(1));
+  r.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); } });
+  /* sai da tela: pausa */
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { for (const e of es) if (!e.isIntersecting) for (const v of vs) v.pause(); }, {threshold: .15}).observe(r);
+  /* botão da capa: desce e já dá o play no primeiro vídeo */
+  const cta = document.querySelector('.hero .btn');
+  if (cta) cta.addEventListener('click', e => {
+    e.preventDefault(); armado = true; som = true;
+    r.scrollTo({left: 0});
+    document.getElementById('ao-vivo').scrollIntoView({behavior: 'smooth', block: 'start'});
+    tocar(vs[0]);
+  });
+}
+}
+</script>
 </body>
 </html>
