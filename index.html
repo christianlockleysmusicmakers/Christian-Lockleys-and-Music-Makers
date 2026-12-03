@@ -12,7 +12,7 @@
 <meta property="og:description" content="Pop e rock dos anos 80, 90 e 2000. Hits pra cantar junto, dançar e fazer a festa com a banda.">
 <link rel="canonical" href="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/">
 <meta property="og:url" content="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/">
-<meta property="og:image" content="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/thumb.jpg?v=mx68ja6z">
+<meta property="og:image" content="https://christianlockleysmusicmakers.github.io/Christian-Lockleys-and-Music-Makers/thumb.jpg?v=mx73z9ab">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121212">
@@ -102,17 +102,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}.live-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,4vw,56px);align-items:end;margin-bottom:clamp(20px,3vw,36px)}
 .live-head h2{margin:0}
 .live-head p{color:var(--mute);margin:0;max-width:46ch;font-size:1.08rem}
-.reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,18px);padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--m) transparent}
+.reels{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,18px);padding:16px 12px 18px;scrollbar-width:thin;scrollbar-color:var(--m) transparent}
 .reels:focus-visible{outline:3px solid var(--m2);outline-offset:4px;border-radius:12px}
-.reel{flex:0 0 clamp(230px,24vw,290px);margin:0;scroll-snap-align:center;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 2px var(--m),0 18px 40px rgba(200,15,94,.22)}
-.reel video,.reel img{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-.reel.solo{aspect-ratio:16/10;flex:none;width:100%;max-width:720px}
+.reel{flex:0 0 clamp(230px,24vw,280px);margin:0;scroll-snap-align:center;position:relative;isolation:isolate}
+.reel .vid{position:relative;aspect-ratio:9/16;overflow:hidden;background:#000;border-radius:14px 14px 0 0}
+.reel video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.reel .ftop{position:absolute;left:-10px;top:-12px;width:calc(100% + 20px);height:70px;z-index:2;pointer-events:none}
+.reel .b1,.reel .b2{position:absolute;z-index:3;pointer-events:none}
+.reel .b1{top:36px;right:14px;width:26px}.reel .b2{top:52px;right:40px;width:16px}
+.reel .tag{position:absolute;top:12px;left:12px;z-index:3;pointer-events:none;background:var(--y);color:#121212;font:800 .85rem/1 var(--d);padding:5px 8px 4px;border-radius:4px;text-transform:uppercase;letter-spacing:.06em}
+.reel figcaption{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-height:92px;padding:32px 8px 12px}
+.reel .fbot{position:absolute;left:-10px;top:-12px;width:calc(100% + 20px);height:calc(100% + 12px);z-index:-1}
+.reel figcaption b{display:block;font:900 1.45rem/1 var(--d);text-transform:uppercase;color:#fff}
+.reel figcaption span{display:block;margin-top:4px;color:var(--y);font-weight:600;font-size:.88rem;line-height:1.3}
+.reel .barcode{flex:none;width:60px;height:28px;opacity:.9;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 8px,#fff 8px 11px,transparent 11px 12px)}
+.reel.solo{flex:none;width:100%;max-width:720px;aspect-ratio:16/10;border-radius:16px;overflow:hidden}
+.reel.solo img{width:100%;height:100%;object-fit:cover}
 .nav{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
 .nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--y);background:transparent;color:var(--y);display:grid;place-items:center;cursor:pointer}
 .nav button:hover{background:var(--y);color:#121212}
 .nav svg{width:22px;height:22px}
 @media(max-width:820px){.live-head{grid-template-columns:minmax(0,1fr)}.reels{margin-inline:calc(50% - 50vw);padding-inline:max(5vw,18px)}.reel{flex-basis:72vw;max-width:320px}.nav{display:none}}
-.reel{position:relative}
 .somon{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);z-index:2;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--y);color:#121212;font:800 1rem/1 var(--d);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 .somon[hidden]{display:none}
 .somon svg{width:20px;height:20px}
@@ -152,7 +162,67 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-betw
       <div><p class="lbl">Ao vivo</p><h2>Da pista pro palco</h2></div>
       <p>A gente gosta de sentir a galera cantando, dançando e curtindo cada música. Esses vídeos foram gravados por quem tava lá: dá o play e sente o clima do show.</p>
     </div>
-    <div class="reels" id="reels" tabindex="0" aria-label="Vídeos do show"><figure class="reel"><video controls playsinline preload="metadata" poster="videos/vmx3pcr04m5j.jpg" src="videos/vmx3pcr04m5j.mp4"></video></figure><figure class="reel"><video controls playsinline preload="metadata" poster="videos/vmx3pcqrmxad.jpg" src="videos/vmx3pcqrmxad.mp4"></video></figure><figure class="reel"><video controls playsinline preload="none" poster="videos/vmx3pcr3gza6.jpg" src="videos/vmx3pcr3gza6.mp4"></video></figure><figure class="reel"><video controls playsinline preload="none" poster="videos/vmx3pcr6hrw1.jpg" src="videos/vmx3pcr6hrw1.mp4"></video></figure><figure class="reel"><video controls playsinline preload="none" poster="videos/vmx3pcqv3i96.jpg" src="videos/vmx3pcqv3i96.mp4"></video></figure></div>
+    <div class="reels" id="reels" tabindex="0" aria-label="Vídeos do show"><figure class="reel">
+<svg class="ftop" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V38C282 56 262 28 242 44S206 70 186 50 150 24 128 46 92 68 70 48 30 28 0 52Z" fill="#6e0733"/><path d="M0 0H300V24C284 38 266 16 248 30S214 50 194 34 158 14 136 32 100 52 78 34 34 16 0 36Z" fill="#C80F5E"/><path d="M0 36C34 16 56 50 78 34S114 14 136 32 174 50 194 34 232 16 248 30 284 38 300 24" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M4 52C30 32 52 64 72 50S108 26 128 46" fill="none" stroke="#ff2d8a" stroke-width="1.6"/></svg>
+<span class="b1"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#FFE100"/></svg></span><span class="b2"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#ff2d8a"/></svg></span><span class="tag">Ao vivo</span>
+<div class="vid"><video controls playsinline preload="metadata" poster="videos/vmx3pcr04m5j.jpg" src="videos/vmx3pcr04m5j.mp4"></video></div>
+<figcaption><svg class="fbot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14V100H0Z" fill="#6e0733"/><path d="M0 26C30 10 58 38 86 24S134 8 160 24 210 42 236 26 280 14 300 26V100H0Z" fill="#C80F5E"/><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M0 40C34 28 70 48 110 38S190 28 230 40 280 44 300 38V100H0Z" fill="#121212"/></svg>
+<div><b>Rolling The Deep</b><span>Adele · Indaiatuba - SP</span></div><i class="barcode" aria-hidden="true"></i></figcaption>
+</figure><figure class="reel">
+<svg class="ftop" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V38C282 56 262 28 242 44S206 70 186 50 150 24 128 46 92 68 70 48 30 28 0 52Z" fill="#6e0733"/><path d="M0 0H300V24C284 38 266 16 248 30S214 50 194 34 158 14 136 32 100 52 78 34 34 16 0 36Z" fill="#C80F5E"/><path d="M0 36C34 16 56 50 78 34S114 14 136 32 174 50 194 34 232 16 248 30 284 38 300 24" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M4 52C30 32 52 64 72 50S108 26 128 46" fill="none" stroke="#ff2d8a" stroke-width="1.6"/></svg>
+<span class="b1"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#FFE100"/></svg></span><span class="b2"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#ff2d8a"/></svg></span><span class="tag">Ao vivo</span>
+<div class="vid"><video controls playsinline preload="metadata" poster="videos/vmx3pcr3gza6.jpg" src="videos/vmx3pcr3gza6.mp4"></video></div>
+<figcaption><svg class="fbot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14V100H0Z" fill="#6e0733"/><path d="M0 26C30 10 58 38 86 24S134 8 160 24 210 42 236 26 280 14 300 26V100H0Z" fill="#C80F5E"/><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M0 40C34 28 70 48 110 38S190 28 230 40 280 44 300 38V100H0Z" fill="#121212"/></svg>
+<div><b>Psycho Killer</b><span>Talking Heads · Sorocaba - SP</span></div><i class="barcode" aria-hidden="true"></i></figcaption>
+</figure><figure class="reel">
+<svg class="ftop" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V38C282 56 262 28 242 44S206 70 186 50 150 24 128 46 92 68 70 48 30 28 0 52Z" fill="#6e0733"/><path d="M0 0H300V24C284 38 266 16 248 30S214 50 194 34 158 14 136 32 100 52 78 34 34 16 0 36Z" fill="#C80F5E"/><path d="M0 36C34 16 56 50 78 34S114 14 136 32 174 50 194 34 232 16 248 30 284 38 300 24" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M4 52C30 32 52 64 72 50S108 26 128 46" fill="none" stroke="#ff2d8a" stroke-width="1.6"/></svg>
+<span class="b1"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#FFE100"/></svg></span><span class="b2"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#ff2d8a"/></svg></span><span class="tag">Ao vivo</span>
+<div class="vid"><video controls playsinline preload="none" poster="videos/vmx73w548y8h.jpg" src="videos/vmx73w548y8h.mp4"></video></div>
+<figcaption><svg class="fbot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14V100H0Z" fill="#6e0733"/><path d="M0 26C30 10 58 38 86 24S134 8 160 24 210 42 236 26 280 14 300 26V100H0Z" fill="#C80F5E"/><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M0 40C34 28 70 48 110 38S190 28 230 40 280 44 300 38V100H0Z" fill="#121212"/></svg>
+<div><b>Whole Lotta Love</b><span>Led Zeppelin · São Paulo - SP</span></div><i class="barcode" aria-hidden="true"></i></figcaption>
+</figure><figure class="reel">
+<svg class="ftop" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V38C282 56 262 28 242 44S206 70 186 50 150 24 128 46 92 68 70 48 30 28 0 52Z" fill="#6e0733"/><path d="M0 0H300V24C284 38 266 16 248 30S214 50 194 34 158 14 136 32 100 52 78 34 34 16 0 36Z" fill="#C80F5E"/><path d="M0 36C34 16 56 50 78 34S114 14 136 32 174 50 194 34 232 16 248 30 284 38 300 24" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M4 52C30 32 52 64 72 50S108 26 128 46" fill="none" stroke="#ff2d8a" stroke-width="1.6"/></svg>
+<span class="b1"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#FFE100"/></svg></span><span class="b2"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#ff2d8a"/></svg></span><span class="tag">Ao vivo</span>
+<div class="vid"><video controls playsinline preload="none" poster="videos/vmx3pcr6hrw1.jpg" src="videos/vmx3pcr6hrw1.mp4"></video></div>
+<figcaption><svg class="fbot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14V100H0Z" fill="#6e0733"/><path d="M0 26C30 10 58 38 86 24S134 8 160 24 210 42 236 26 280 14 300 26V100H0Z" fill="#C80F5E"/><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M0 40C34 28 70 48 110 38S190 28 230 40 280 44 300 38V100H0Z" fill="#121212"/></svg>
+<div><b>Livin&#39; on a Prayer</b><span>Bon Jovi · Salto - SP</span></div><i class="barcode" aria-hidden="true"></i></figcaption>
+</figure><figure class="reel">
+<svg class="ftop" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V38C282 56 262 28 242 44S206 70 186 50 150 24 128 46 92 68 70 48 30 28 0 52Z" fill="#6e0733"/><path d="M0 0H300V24C284 38 266 16 248 30S214 50 194 34 158 14 136 32 100 52 78 34 34 16 0 36Z" fill="#C80F5E"/><path d="M0 36C34 16 56 50 78 34S114 14 136 32 174 50 194 34 232 16 248 30 284 38 300 24" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M4 52C30 32 52 64 72 50S108 26 128 46" fill="none" stroke="#ff2d8a" stroke-width="1.6"/></svg>
+<span class="b1"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#FFE100"/></svg></span><span class="b2"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#ff2d8a"/></svg></span><span class="tag">Ao vivo</span>
+<div class="vid"><video controls playsinline preload="none" poster="videos/vmx73w4jutm0.jpg" src="videos/vmx73w4jutm0.mp4"></video></div>
+<figcaption><svg class="fbot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14V100H0Z" fill="#6e0733"/><path d="M0 26C30 10 58 38 86 24S134 8 160 24 210 42 236 26 280 14 300 26V100H0Z" fill="#C80F5E"/><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M0 40C34 28 70 48 110 38S190 28 230 40 280 44 300 38V100H0Z" fill="#121212"/></svg>
+<div><b>Ao vivo</b></div><i class="barcode" aria-hidden="true"></i></figcaption>
+</figure><figure class="reel">
+<svg class="ftop" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V38C282 56 262 28 242 44S206 70 186 50 150 24 128 46 92 68 70 48 30 28 0 52Z" fill="#6e0733"/><path d="M0 0H300V24C284 38 266 16 248 30S214 50 194 34 158 14 136 32 100 52 78 34 34 16 0 36Z" fill="#C80F5E"/><path d="M0 36C34 16 56 50 78 34S114 14 136 32 174 50 194 34 232 16 248 30 284 38 300 24" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M4 52C30 32 52 64 72 50S108 26 128 46" fill="none" stroke="#ff2d8a" stroke-width="1.6"/></svg>
+<span class="b1"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#FFE100"/></svg></span><span class="b2"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#ff2d8a"/></svg></span><span class="tag">Ao vivo</span>
+<div class="vid"><video controls playsinline preload="none" poster="videos/vmx73w4mtou9.jpg" src="videos/vmx73w4mtou9.mp4"></video></div>
+<figcaption><svg class="fbot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14V100H0Z" fill="#6e0733"/><path d="M0 26C30 10 58 38 86 24S134 8 160 24 210 42 236 26 280 14 300 26V100H0Z" fill="#C80F5E"/><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M0 40C34 28 70 48 110 38S190 28 230 40 280 44 300 38V100H0Z" fill="#121212"/></svg>
+<div><b>Ao vivo</b></div><i class="barcode" aria-hidden="true"></i></figcaption>
+</figure><figure class="reel">
+<svg class="ftop" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V38C282 56 262 28 242 44S206 70 186 50 150 24 128 46 92 68 70 48 30 28 0 52Z" fill="#6e0733"/><path d="M0 0H300V24C284 38 266 16 248 30S214 50 194 34 158 14 136 32 100 52 78 34 34 16 0 36Z" fill="#C80F5E"/><path d="M0 36C34 16 56 50 78 34S114 14 136 32 174 50 194 34 232 16 248 30 284 38 300 24" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M4 52C30 32 52 64 72 50S108 26 128 46" fill="none" stroke="#ff2d8a" stroke-width="1.6"/></svg>
+<span class="b1"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#FFE100"/></svg></span><span class="b2"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#ff2d8a"/></svg></span><span class="tag">Ao vivo</span>
+<div class="vid"><video controls playsinline preload="none" poster="videos/vmx73w4scls1.jpg" src="videos/vmx73w4scls1.mp4"></video></div>
+<figcaption><svg class="fbot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14V100H0Z" fill="#6e0733"/><path d="M0 26C30 10 58 38 86 24S134 8 160 24 210 42 236 26 280 14 300 26V100H0Z" fill="#C80F5E"/><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M0 40C34 28 70 48 110 38S190 28 230 40 280 44 300 38V100H0Z" fill="#121212"/></svg>
+<div><b>Ao vivo</b></div><i class="barcode" aria-hidden="true"></i></figcaption>
+</figure><figure class="reel">
+<svg class="ftop" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V38C282 56 262 28 242 44S206 70 186 50 150 24 128 46 92 68 70 48 30 28 0 52Z" fill="#6e0733"/><path d="M0 0H300V24C284 38 266 16 248 30S214 50 194 34 158 14 136 32 100 52 78 34 34 16 0 36Z" fill="#C80F5E"/><path d="M0 36C34 16 56 50 78 34S114 14 136 32 174 50 194 34 232 16 248 30 284 38 300 24" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M4 52C30 32 52 64 72 50S108 26 128 46" fill="none" stroke="#ff2d8a" stroke-width="1.6"/></svg>
+<span class="b1"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#FFE100"/></svg></span><span class="b2"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#ff2d8a"/></svg></span><span class="tag">Ao vivo</span>
+<div class="vid"><video controls playsinline preload="none" poster="videos/vmx73w4yspit.jpg" src="videos/vmx73w4yspit.mp4"></video></div>
+<figcaption><svg class="fbot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14V100H0Z" fill="#6e0733"/><path d="M0 26C30 10 58 38 86 24S134 8 160 24 210 42 236 26 280 14 300 26V100H0Z" fill="#C80F5E"/><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M0 40C34 28 70 48 110 38S190 28 230 40 280 44 300 38V100H0Z" fill="#121212"/></svg>
+<div><b>Ao vivo</b></div><i class="barcode" aria-hidden="true"></i></figcaption>
+</figure><figure class="reel">
+<svg class="ftop" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V38C282 56 262 28 242 44S206 70 186 50 150 24 128 46 92 68 70 48 30 28 0 52Z" fill="#6e0733"/><path d="M0 0H300V24C284 38 266 16 248 30S214 50 194 34 158 14 136 32 100 52 78 34 34 16 0 36Z" fill="#C80F5E"/><path d="M0 36C34 16 56 50 78 34S114 14 136 32 174 50 194 34 232 16 248 30 284 38 300 24" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M4 52C30 32 52 64 72 50S108 26 128 46" fill="none" stroke="#ff2d8a" stroke-width="1.6"/></svg>
+<span class="b1"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#FFE100"/></svg></span><span class="b2"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#ff2d8a"/></svg></span><span class="tag">Ao vivo</span>
+<div class="vid"><video controls playsinline preload="none" poster="videos/vmx73w5196ou.jpg" src="videos/vmx73w5196ou.mp4"></video></div>
+<figcaption><svg class="fbot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14V100H0Z" fill="#6e0733"/><path d="M0 26C30 10 58 38 86 24S134 8 160 24 210 42 236 26 280 14 300 26V100H0Z" fill="#C80F5E"/><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M0 40C34 28 70 48 110 38S190 28 230 40 280 44 300 38V100H0Z" fill="#121212"/></svg>
+<div><b>Ao vivo</b></div><i class="barcode" aria-hidden="true"></i></figcaption>
+</figure><figure class="reel">
+<svg class="ftop" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H300V38C282 56 262 28 242 44S206 70 186 50 150 24 128 46 92 68 70 48 30 28 0 52Z" fill="#6e0733"/><path d="M0 0H300V24C284 38 266 16 248 30S214 50 194 34 158 14 136 32 100 52 78 34 34 16 0 36Z" fill="#C80F5E"/><path d="M0 36C34 16 56 50 78 34S114 14 136 32 174 50 194 34 232 16 248 30 284 38 300 24" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M4 52C30 32 52 64 72 50S108 26 128 46" fill="none" stroke="#ff2d8a" stroke-width="1.6"/></svg>
+<span class="b1"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#FFE100"/></svg></span><span class="b2"><svg viewBox="0 0 24 40" aria-hidden="true"><path d="M14 0 2 22h9l-4 18L22 14h-9z" fill="#ff2d8a"/></svg></span><span class="tag">Ao vivo</span>
+<div class="vid"><video controls playsinline preload="none" poster="videos/vmx73w56owdn.jpg" src="videos/vmx73w56owdn.mp4"></video></div>
+<figcaption><svg class="fbot" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14V100H0Z" fill="#6e0733"/><path d="M0 26C30 10 58 38 86 24S134 8 160 24 210 42 236 26 280 14 300 26V100H0Z" fill="#C80F5E"/><path d="M0 14C26 0 54 26 80 12S124 -2 150 12 200 30 226 14 276 2 300 14" fill="none" stroke="#FFE100" stroke-width="2.2"/><path d="M0 40C34 28 70 48 110 38S190 28 230 40 280 44 300 38V100H0Z" fill="#121212"/></svg>
+<div><b>Ao vivo</b></div><i class="barcode" aria-hidden="true"></i></figcaption>
+</figure></div>
     <div class="nav"><button type="button" class="prev" aria-label="Vídeo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="next" aria-label="Próximo vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
   </div>
 </section>
@@ -223,7 +293,7 @@ if (r) {
   r.addEventListener('scroll', () => { clearTimeout(tmr); tmr = setTimeout(parou, 200); }, {passive: true});
   r.addEventListener('pointerdown', () => { armado = true; }, {passive: true});
   r.addEventListener('touchstart', () => { armado = true; }, {passive: true});
-  const step = d => { armado = true; const c = r.querySelector('.reel'); r.scrollBy({left: d * (c.offsetWidth + 16), behavior: 'smooth'}); };
+  const step = d => { armado = true; const c = r.querySelector('.reel'), g = parseFloat(getComputedStyle(r).columnGap) || 16; r.scrollBy({left: d * (c.offsetWidth + g), behavior: 'smooth'}); };
   const pv = document.querySelector('.live .prev'), nx = document.querySelector('.live .next');
   if (pv) pv.addEventListener('click', () => step(-1));
   if (nx) nx.addEventListener('click', () => step(1));
